@@ -1,5 +1,5 @@
 import { ROUTES } from '@/constants/routes';
-import type { AccordionItem, Feature, MediaAsset, SectionCopy, SeoMeta } from '@/types/content.types';
+import type { AccordionItem, Cta, Feature, MediaAsset, SectionCopy, SeoMeta } from '@/types/content.types';
 import { media } from './media.data';
 
 export const aboutSeo: SeoMeta = {
@@ -32,7 +32,7 @@ export const philosophy: SectionCopy & { media: MediaAsset } = {
   title: 'Skills you can',
   titleAccent: 'carry with you',
   body: 'We provide tailored Inspire Wellbeing workshops that equip participants with real-life skills and practices to uplift, maintain and sustain their overall wellness and wellbeing.',
-  media: media.yoga,
+  media: media.yogaLunge,
 };
 
 export const valuesCopy: SectionCopy = {
@@ -58,6 +58,26 @@ export const impact: SectionCopy & { items: AccordionItem[] } = {
     { id: 'online', title: 'Online community', body: 'A growing community on Skool where members support one another on their wellbeing journey.' },
     { id: 'organisations', title: 'Organisations', body: 'Workshops that help organisations contribute towards the goals of the Well-being of Future Generations (Wales) Act 2015.' },
   ],
+};
+
+/** Wording taken from Gerwyn Steele's own website; the profile link opens that site. */
+export const facilitator: SectionCopy & { details: string[]; aspects: AccordionItem[]; media: MediaAsset; profile: Cta['primary'] } = {
+  eyebrow: 'Multi-instrumentalist, sound healer and yoga instructor',
+  title: 'Gerwyn',
+  titleAccent: 'Steele',
+  body: 'Gerwyn Steele is a multi-instrumentalist, sound healer, and yoga instructor based in South Wales.',
+  details: [
+    'He specialises in playing the handpan and didgeridoo, which he uses to create ambient, rhythmic, and meditative soundscapes.',
+    'Based in the Swansea area of South Wales, where he leads many of his sessions and retreats.',
+  ],
+  aspects: [
+    { id: 'music', title: 'Music', body: 'He performs live and records music, found on all streaming platforms. Often inspired by natural settings in the Welsh countryside, such as the coast, woodland and mountains, he uses music as a medium for meditation, self expression and growth.' },
+    { id: 'sound-healing', title: 'Sound healing', body: 'Gerwyn uses sound therapy, with a focus on the healing vibrations of the didgeridoo and soothing sounds of the handpan, to help clear energetic and emotional stagnation.' },
+    { id: 'yoga-retreats', title: 'Yoga and retreats', body: 'He offers yoga classes, workshops and 1-2-1s, including Hatha and Vinyasa style yoga, as well as retreats that combine yoga, handpan music and nature.' },
+    { id: 'nature', title: 'Spirituality and nature', body: 'Much of his work is centred on themes of nature, mindfulness and breathwork, promoting reconnecting with oneself and nature through his music and practices.' },
+  ],
+  media: media.gerwyn,
+  profile: { label: 'View Gerwyn’s profile', href: 'https://gerwynsteele.vercel.app/', external: true },
 };
 
 /** Factual summary of the Act. Source: Welsh Government. */

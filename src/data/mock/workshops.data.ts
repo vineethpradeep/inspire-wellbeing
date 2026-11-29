@@ -31,7 +31,7 @@ export const workshops: Workshop[] = [
     summary: 'A series of movement-led workshops drawing on yoga and Wing Chun Kung Fu.',
     modalities: ['Yoga', 'Wing Chun'],
     serviceSlug: 'inspire-wellbeing-workshops',
-    media: media.yoga,
+    media: media.yogaLunge,
     status: 'needs-verification',
   },
   {

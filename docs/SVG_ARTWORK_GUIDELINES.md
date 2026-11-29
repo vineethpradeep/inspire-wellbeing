@@ -8,7 +8,7 @@
 | `components/artwork/SoundRings` | Inline concentric rings | Home process section | Breathes once |
 | `components/ui/MenuIcon` | CSS bars | Phone menu button | Bars to cross |
 | `components/ui/Icon` | Inline icons, 24px grid, 1.4 stroke | Everywhere | Rotates in menus |
-| `public/assets/images/*.svg` | Illustrations (14, 6 in use) | Where no photograph is used | Moved by their containers |
+| `public/assets/images/*.svg` | Illustrations (14, 5 in use) | Where no photograph is used | Moved by their containers |
 
 All were made for this project. None comes from the template or an artwork library.
 

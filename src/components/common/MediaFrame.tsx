@@ -27,6 +27,7 @@ export function MediaFrame({ media, ratio = 'portrait', shape = 'soft', eager, d
         fill
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
+        style={media.position ? { objectPosition: media.position } : undefined}
         // Vector artwork needs no resizing; photographs are optimised by Next.js.
         unoptimized={media.src.endsWith('.svg')}
       />

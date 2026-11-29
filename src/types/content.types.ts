@@ -10,6 +10,8 @@ export interface Link {
 export interface MediaAsset {
   /** Optional footage shown over the picture, which then serves as its poster. */
   video?: { mp4: string; webm?: string };
+  /** CSS object position that keeps the subject visible when the picture is cropped. */
+  position?: string;
   src: string;
   alt: string;
   width: number;

@@ -2,7 +2,7 @@
  * Offline fallback for public content only. Booking, account, membership and API
  * requests always use the network and are never written to a cache.
  */
-const VERSION = 'iw-v3';
+const VERSION = 'iw-v4';
 const OFFLINE_URL = '/offline';
 const PUBLIC_PAGES = ['/', '/about', '/services', '/workshops', '/community', '/gallery'];
 const isPublicPage = (path) => PUBLIC_PAGES.includes(path) || path.startsWith('/services/');

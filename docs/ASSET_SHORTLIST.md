@@ -4,6 +4,9 @@ Checked on 29 November 2026. **All ten files were approved, downloaded and added
 day.** The final record, including where each file ended up, is in
 [ASSET_ATTRIBUTION](ASSET_ATTRIBUTION.md); the "planned use" column below is the proposal.
 
+Later change (29 November 2026): photographs of Gerwyn Steele replaced several of these.
+[ASSET_ATTRIBUTION](ASSET_ATTRIBUTION.md) shows what is in use now.
+
 ## Photographs: Pexels
 
 Licence: [Pexels licence](https://www.pexels.com/license/). Free for commercial use, no

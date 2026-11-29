@@ -91,15 +91,21 @@ Added after the "after" set. Screenshots: [hero](ui-audit/media/hero-000.jpg),
 - Contrast was then measured behind the letters of text over pictures, in Chrome at 320, 390,
   768, 1024, 1440 and 1920px (hero video sampled at five moments): everything measured met
   4.5:1, or 3:1 for large text. Hover states and other browsers were not measured.
-- Schedule rows now show pictures that match each session. Wing Chun shows its drawing alone.
+- Schedule rows now show pictures that match each session. Wing Chun shows one photograph alone.
 - Footage was checked to play only near the screen, to pause on request, and not to load
   with reduced motion.
 
+## Gerwyn Steele's photographs
+Added after the stock set, with an About us profile. Contrast behind text was measured again
+in Chrome at 320, 768, 1024 and 1440px on About us, Workshops, Community, Services, Gallery
+and the home page: all 185 text blocks measured met the target.
+
 ## Remaining differences
 - No Lenis smooth scrolling (needs a dependency and approval).
-- Stock photographs and two short clips instead of the template's own; some places keep
-  original drawings (about, coaching, online resources, Wing Chun, footer).
-- No partner logos, counters, instructor profiles or testimonials: no verified content exists.
+- Gerwyn Steele's photographs, stock pictures and two short clips instead of the template's
+  own; some places keep original drawings (about, coaching, online resources, footer).
+- One facilitator profile. No partner logos, counters or testimonials: no verified content
+  exists.
 - Original icons and artwork instead of the template's.
 - Heroes are taller on phones and tablets (longer copy, full-screen pinned hero).
 - The 1024px header is 68px; the template's is 66px.

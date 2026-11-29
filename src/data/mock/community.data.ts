@@ -36,7 +36,7 @@ export const communityItems: CommunityItem[] = [
     title: 'Accessible workshops',
     body: 'We offer our workshops to individuals and organisations.',
     link: { label: 'See workshops', href: ROUTES.workshops },
-    media: media.yoga,
+    media: media.workshop,
   },
 ];
 

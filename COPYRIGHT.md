@@ -54,10 +54,15 @@ They are fetched from Google Fonts at build time and self-hosted.
 The drawings in `public/assets/images/*.svg`, the icons and the code-drawn artwork are
 original work made for this project.
 
-The photographs in `public/assets/images/` subfolders are from Pexels (Antoni Shkraba,
+The photographs in `public/assets/images/gerwyn/` and the About us text about Gerwyn
+Steele belong to Gerwyn Steele (all rights reserved,
+<https://gerwynsteele.vercel.app/>). **Owner action:** record his written permission before
+publishing.
+
+The photographs in the other `public/assets/images/` subfolders are from Pexels (Antoni Shkraba,
 Yan Krukau, Andrea Piacquadio, Pavel Danilyuk, Anthony Beck, Owen Fon Williams, Philipp
-Aleev) under the Pexels licence. The video in `public/assets/videos/` and its poster
-pictures are from Mixkit (dubassy, Mixkit) under the Mixkit Stock Video Free License.
+Aleev) under the Pexels licence. The video in `public/assets/videos/hero/` and
+`public/assets/videos/wellbeing/`, with its poster pictures, is from Mixkit (dubassy, Mixkit) under the Mixkit Stock Video Free License.
 No ownership is claimed over this third-party material; it stays with its creators under
 those licences, which do not allow redistributing it as stock. It does not show Inspire
 Wellbeing people, participants or premises. Nothing from the Auravell template or the

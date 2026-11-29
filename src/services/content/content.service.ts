@@ -68,6 +68,7 @@ export interface AboutContent {
   valuesCopy: typeof mock.valuesCopy;
   values: typeof mock.values;
   impact: typeof mock.impact;
+  facilitator: typeof mock.facilitator;
   act: typeof mock.futureGenerationsAct;
 }
 
@@ -134,6 +135,7 @@ export const mockContentService: ContentService = {
     valuesCopy: mock.valuesCopy,
     values: mock.values,
     impact: mock.impact,
+    facilitator: mock.facilitator,
     act: mock.futureGenerationsAct,
   }),
   getServices: async () => mock.services,

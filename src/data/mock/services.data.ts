@@ -27,7 +27,7 @@ export const services: Service[] = [
     highlights: ['Movement and sound modalities', 'Tailored to the group', 'For practitioners, individuals and organisations'],
     audience: ['individuals', 'organisations'],
     icon: 'spark',
-    media: media.yoga,
+    media: media.workshop,
     status: 'needs-verification',
   },
   {

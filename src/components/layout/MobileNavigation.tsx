@@ -75,7 +75,11 @@ export function MobileNavigation({ name, entries, cta, social }: { name: string;
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
-    if (open && !element.open) element.showModal();
+    if (open && !element.open) {
+      element.showModal();
+      // Start on the menu itself, so opening it does not ring the logo. Tab reaches the links.
+      element.focus();
+    }
     if (!open && element.open) element.close();
     document.documentElement.style.overflow = open ? 'hidden' : '';
     return () => {
@@ -101,6 +105,7 @@ export function MobileNavigation({ name, entries, cta, social }: { name: string;
         ref={dialog}
         className={cn(styles.dialog, state === 'closing' && styles.closing)}
         aria-label="Menu"
+        tabIndex={-1}
         onClose={close}
         onCancel={(event) => {
           event.preventDefault();

@@ -23,6 +23,11 @@
   color: var(--color-text);
 }
 
+/* The sheet only holds focus until the visitor moves on; its controls show their own rings. */
+.dialog:focus-visible {
+  outline: none;
+}
+
 .dialog::backdrop {
   background: var(--color-scrim-soft);
 }

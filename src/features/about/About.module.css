@@ -8,6 +8,30 @@
   scroll-margin-top: var(--header-offset);
 }
 
+.portrait {
+  width: 100%;
+  max-width: 32rem;
+  justify-self: center;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  min-width: 0;
+  max-width: 40rem;
+}
+
+/* The column's own gap separates the heading from the text. */
+.profile > :first-child {
+  margin-bottom: 0;
+}
+
+/* The button keeps its own width; the accordion fills the column. */
+.profile > a {
+  align-self: flex-start;
+}
+
 .tagged {
   position: relative;
 }

@@ -49,8 +49,9 @@ Implement `ContentService` against an API or CMS and export it as `content`. No 
 database or paid CMS is part of this phase.
 
 ## Replacing images
-Photographs and footage are stock until the owner supplies approved pictures
-(`photo()` and `footage()` in `media.data.ts`).
+`media.data.ts` has Gerwyn Steele's photographs (`own()`), stock photographs and footage
+(`photo()`, `footage()`) and project drawings (`art()`). An optional `position` (CSS
+`object-position`) keeps the subject in view when a picture is cropped.
 Add the file to `public/assets/images/<subject>/`, point the matching key in `media.data.ts` at it,
 write real alternative text, and record it in
 [ASSET_ATTRIBUTION](ASSET_ATTRIBUTION.md). Keep the subject centred: the same file is

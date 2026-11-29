@@ -47,7 +47,16 @@ export function PageHero({ copy, variant = 'plain', media, align = 'center', act
   return (
     <section className={styles.banner} data-variant={variant} data-tone="dark">
       {media && (
-        <Image className={styles.media} src={media.src} alt="" fill sizes="100vw" loading="eager" unoptimized={media.src.endsWith('.svg')} />
+        <Image
+          className={styles.media}
+          src={media.src}
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          style={media.position ? { objectPosition: media.position } : undefined}
+          unoptimized={media.src.endsWith('.svg')}
+        />
       )}
       <div className={styles.shade} />
       <div className={styles.lines} aria-hidden="true">

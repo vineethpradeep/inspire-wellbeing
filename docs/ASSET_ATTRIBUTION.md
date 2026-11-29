@@ -1,9 +1,46 @@
 # Asset attribution
 
+Three sources: photographs of Gerwyn Steele, third-party stock, and drawings made for this
+project. The footer and gallery tell visitors which is which. No ownership is claimed over
+Gerwyn Steele's or the stock material.
+
+## Photographs of Gerwyn Steele
+
+**Permission to record before publishing.** His website's repository states "© 2021-2026
+Gerwyn Steele. All rights reserved" and that the photography, copy and video may not be
+reused without permission. They were added on 29 November 2026 at the project owner's
+request. No written permission is recorded here yet.
+
+Source: <https://gerwynsteele.vercel.app/> (project files `client/public/media/`, read only).
+Changes: rotation applied where the file asked for it, re-saved as JPEG, metadata removed
+(including location data in the original group photograph).
+
+| File in `public/assets/images/gerwyn/` | Size | Used for |
+|---|---|---|
+| `portrait.jpg` | 1050×1400 | About us profile |
+| `yoga-low-lunge.jpg` | 1600×1067 | Yoga, movement sessions, gallery |
+| `yoga-lunge.jpg` | 1600×1067 | About us, community banner, workshops, movement sessions, gallery |
+| `yoga-kneeling.jpg` | 1600×1067 | About us and services banners, menu, gallery |
+| `handpan-and-didgeridoo.jpg` | 640×424 | Handpan, workshops, sound sessions, gallery |
+| `didgeridoo-stage.jpg` | 1152×1152 | Didgeridoo, gallery |
+| `didgeridoos.jpg` | 1600×900 | Healing instruments: workshops banner, sound healing, gallery |
+| `wing-chun.jpg` | 1065×1400 | Wing Chun, gallery |
+| `group-workshop.jpg` | 480×848 | Workshops, community, gallery |
+
+The About us text about him is quoted from the same website. A montage made from his
+pictures (`videos/practices/gerwyn-loop.{mp4,webm}`, `images/posters/gerwyn-loop.jpg`) is
+not used and is not uploaded to the repository.
+
+Other people can be recognised in the Wing Chun and group photographs: their consent is
+needed. A third-party studio banner is visible in the yoga photographs. The handpan and
+group photographs are small and can look soft on large screens.
+
+## Stock
+
 Ten stock files (eight photographs, two video clips) were approved and downloaded on
-29 November 2026. Nobody pictured is an Inspire Wellbeing member of staff or participant,
-and no place shown is an Inspire Wellbeing venue. The footer and gallery say so.
-No ownership is claimed: each file stays with its creator under its library's licence.
+29 November 2026. Nobody pictured in them is an Inspire Wellbeing member of staff or
+participant, and no place shown is an Inspire Wellbeing venue. Each file stays with its
+creator under its library's licence.
 
 ## Licences
 
@@ -21,14 +58,14 @@ creates AVIF and WebP copies when pages are served. Downloaded 29 November 2026.
 
 | Local path under `public/assets/images/` | Category | Source | Creator | Size | Used for |
 |---|---|---|---|---|---|
-| `sound-healing/handpan-hands.jpg` | Sound healing | [Pexels 7970232](https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-handpan-7970232/) | Antoni Shkraba | 1400×2100 | Handpan, sound sessions |
-| `sound-healing/sound-bath.jpg` | Sound healing | [Pexels 6252162](https://www.pexels.com/photo/people-in-a-sound-bath-6252162/) | Antoni Shkraba | 2000×1334 | Sound healing, workshops banner |
-| `sound-healing/didgeridoo.jpg` | Sound healing | [Pexels 9088737](https://www.pexels.com/photo/man-crouching-on-meadow-9088737/) | Philipp Aleev | 2000×1334 | Didgeridoo |
-| `yoga/studio-class.jpg` | Yoga | [Pexels 8436754](https://www.pexels.com/photo/a-man-teaching-a-group-of-women-on-yoga-8436754/) | Yan Krukau | 2000×1334 | Yoga, workshops, movement sessions |
+| `sound-healing/handpan-hands.jpg` | Sound healing | [Pexels 7970232](https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-handpan-7970232/) | Antoni Shkraba | 1400×2100 | No longer used |
+| `sound-healing/sound-bath.jpg` | Sound healing | [Pexels 6252162](https://www.pexels.com/photo/people-in-a-sound-bath-6252162/) | Antoni Shkraba | 2000×1334 | No longer used |
+| `sound-healing/didgeridoo.jpg` | Sound healing | [Pexels 9088737](https://www.pexels.com/photo/man-crouching-on-meadow-9088737/) | Philipp Aleev | 2000×1334 | No longer used |
+| `yoga/studio-class.jpg` | Yoga | [Pexels 8436754](https://www.pexels.com/photo/a-man-teaching-a-group-of-women-on-yoga-8436754/) | Yan Krukau | 2000×1334 | No longer used |
 | `corporate/team-meditation.jpg` | Corporate | [Pexels 3860619](https://www.pexels.com/photo/diverse-group-of-colleagues-having-meditation-together-3860619/) | Andrea Piacquadio | 2000×1334 | Corporate programmes |
-| `community/circle.jpg` | Community | [Pexels 7596882](https://www.pexels.com/photo/group-of-people-having-a-meditating-session-7596882/) | Pavel Danilyuk | 2000×1336 | Community, combined workshops |
-| `nature/pen-y-fan-sunrise.jpg` | Nature | [Pexels 6029586](https://www.pexels.com/photo/rocky-shore-during-sunrise-6029586/) | Anthony Beck | 2000×1500 | Process section |
-| `nature/llyn-padarn.jpg` | Nature | [Pexels 10585642](https://www.pexels.com/photo/landscape-photography-of-llyn-padarn-lake-10585642/) | Owen Fon Williams | 2000×1330 | Future Generations section |
+| `community/circle.jpg` | Community | [Pexels 7596882](https://www.pexels.com/photo/group-of-people-having-a-meditating-session-7596882/) | Pavel Danilyuk | 2000×1336 | Community, combined workshops, menu |
+| `nature/pen-y-fan-sunrise.jpg` | Nature | [Pexels 6029586](https://www.pexels.com/photo/rocky-shore-during-sunrise-6029586/) | Anthony Beck | 2000×1500 | Process section, About us, contact, gallery |
+| `nature/llyn-padarn.jpg` | Nature | [Pexels 10585642](https://www.pexels.com/photo/landscape-photography-of-llyn-padarn-lake-10585642/) | Owen Fon Williams | 2000×1330 | Future Generations section, gallery |
 
 The place names for the two landscapes come from the photographers' library pages and have
 not been checked independently.
@@ -42,7 +79,7 @@ and VP9 WebM, first frame saved as the poster.
 | Local files | Source | Creator | Kept | Loop | Used for |
 |---|---|---|---|---|---|
 | `videos/hero/sunrise-silhouette.{mp4,webm}`, `images/posters/sunrise-silhouette.jpg` | [Mixkit 4397](https://mixkit.co/free-stock-video/the-silhouette-of-a-woman-at-sunrise-4397/) | dubassy | First 6 s | 11.9 s | Home hero |
-| `videos/wellbeing/yoga-practice.{mp4,webm}`, `images/posters/yoga-practice.jpg` | [Mixkit 43737](https://mixkit.co/free-stock-video/yoga-practice-between-three-people-43737/) | Mixkit | First 3.5 s (the camera then tilts to an empty floor) | 6.9 s | Home picture band, movement sessions, community banner |
+| `videos/wellbeing/yoga-practice.{mp4,webm}`, `images/posters/yoga-practice.jpg` | [Mixkit 43737](https://mixkit.co/free-stock-video/yoga-practice-between-three-people-43737/) | Mixkit | First 3.5 s (the camera then tilts to an empty floor) | 6.9 s | Home picture band |
 
 ## Images made for this project
 Original vector illustrations, generated during development, in `public/assets/images/`.
@@ -53,12 +90,11 @@ placeholder artwork. Created November 2026. Replace with approved photography.
 | File | Shows | In use |
 |---|---|---|
 | `horizon.svg` | Person meditating on a hill at sunrise | Offline and error pages |
-| `stillness.svg` | Balanced stones | About, wellness coaching |
+| `stillness.svg` | Balanced stones | About us, wellness coaching |
 | `growth.svg` | Leaves on a stem | Online resources, community |
 | `weave.svg` | Woven arches | Style guide banner |
-| `wing-chun.svg` | Wooden training dummy | Wing Chun (drawing kept by decision, 29 November 2026) |
-| `night.svg` | Hills under an evening sky | Footer |
-| `circle.svg`, `corporate.svg`, `didgeridoo.svg`, `handpan.svg`, `movement.svg`, `process.svg`, `sound.svg`, `yoga.svg` | Earlier placeholders | No longer used |
+| `night.svg` | Hills under an evening sky | Footer, account page |
+| `circle.svg`, `corporate.svg`, `didgeridoo.svg`, `handpan.svg`, `movement.svg`, `process.svg`, `sound.svg`, `wing-chun.svg`, `yoga.svg` | Earlier placeholders | No longer used |
 
 ## Code-drawn artwork
 `BotanicalArtwork`, `SoundRings`, `MenuIcon`, the icon paths in `ui/Icon.tsx`, `app/icon.svg`

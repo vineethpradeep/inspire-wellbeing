@@ -18,7 +18,7 @@ export default async function CommunityPage() {
   const { page, items, membership, cta } = await content.getCommunity();
   return (
     <>
-      <PageHero copy={page} variant="banner" media={media.stretch} />
+      <PageHero copy={page} variant="banner" media={media.yogaLunge} />
       <CommunitySection copy={{ eyebrow: 'Ways to connect', title: 'Find your', titleAccent: 'people' }} items={items} />
       <Section>
         <Container width="narrow">

@@ -14,7 +14,7 @@ import type { AboutContent } from '@/services/content/content.service';
 import styles from './About.module.css';
 
 export function AboutView({ content }: { content: AboutContent }) {
-  const { mission, vision, philosophy, valuesCopy, values, impact, act } = content;
+  const { mission, vision, philosophy, valuesCopy, values, impact, facilitator, act } = content;
   const steps = [mission, vision, { title: 'Our philosophy', body: philosophy.body ?? '' }].map((item, index) => ({
     id: `purpose-${index}`,
     title: item.title,
@@ -51,6 +51,24 @@ export function AboutView({ content }: { content: AboutContent }) {
               </article>
             ))}
           </RevealGroup>
+        </Container>
+      </Section>
+
+      <Section tone="cream" id="gerwyn-steele">
+        <Container className={styles.split}>
+          <Reveal variant="image" className={styles.portrait}>
+            <MediaFrame media={facilitator.media} sizes="(max-width: 991px) 100vw, 40vw" />
+          </Reveal>
+          <div className={styles.profile}>
+            <SectionHeading copy={facilitator} />
+            {facilitator.details.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <Accordion items={facilitator.aspects} name="gerwyn" />
+            <Button href={facilitator.profile.href} external={facilitator.profile.external}>
+              {facilitator.profile.label}
+            </Button>
+          </div>
         </Container>
       </Section>
 

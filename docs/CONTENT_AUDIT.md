@@ -25,7 +25,11 @@ hours Monday to Friday 9:00 to 17:00 and 24-hour online community access.
 | Testimonials | Empty; need written consent |
 | Privacy, terms, cookie text | Drafts with "[Owner to confirm…]" |
 | Logo | Placeholder |
-| Photography and video | Stock from Pexels and Mixkit, labelled as not showing Inspire Wellbeing. Confirm that recognisable people may appear |
+| Photography and video | Gerwyn Steele's photographs, plus stock from Pexels and Mixkit labelled as not showing Inspire Wellbeing. Confirm that recognisable people may appear |
+| Gerwyn Steele's permission | His site reserves all rights to its pictures and text. Record written permission before publishing |
+| Gerwyn Steele's role | Profile on About us with a link to his site. No title is given: the existing site does not name him |
+| His wording on sound healing | Includes a health claim ("help clear energetic and emotional stagnation"). Confirm or remove |
+| Other people in his pictures | Wing Chun student and group participants: written consent needed |
 | Template licence (Auravell) | Confirm and record in COPYRIGHT |
 | TeamUp Customer Site address, provider ID, API access | Not supplied |
 

@@ -46,4 +46,4 @@ export const legalLinks: Link[] = [
 export const socialLinks: Link[] = [{ label: 'Skool', href: siteConfig.communityUrl, external: true }];
 
 export const copyrightNotice =
-  'All rights reserved by the respective copyright holders. Photographs and video are stock imagery and do not show Inspire Wellbeing participants or premises.';
+  'All rights reserved by the respective copyright holders. Photographs of Gerwyn Steele are his own. Stock photographs and video do not show Inspire Wellbeing participants or premises.';
