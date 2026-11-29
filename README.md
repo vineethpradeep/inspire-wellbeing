@@ -5,8 +5,9 @@ Next.js front end with mock content, a booking layer prepared for GoTeamUp, and 
 installable offline fallback. The visual design follows the Auravell Webflow template
 as described in [DESIGN.md](DESIGN.md) and [SKILL.md](SKILL.md).
 
-**Status: demonstration build.** Not deployed. Booking data is sample data, the enquiry
-form sends nothing, and several business details still need owner confirmation
+**Status: demonstration build**, deployed at <https://inspire-wellbeing.vercel.app>.
+Booking data is sample data, the enquiry form sends nothing, search engines are blocked, and
+several business details still need owner confirmation
 ([content audit](docs/CONTENT_AUDIT.md)).
 
 ## Run it
@@ -50,6 +51,14 @@ Copy `.env.example` to `.env.local`. Everything is read on the server; nothing u
 | `TEAMUP_PROVIDER_ID` | empty | Numeric provider ID, for `api` mode |
 | `SITE_URL` | `https://inspire-wellbeing.org` | Canonical address |
 | `SITE_INDEXABLE` | `false` | `true` only after the owner approves launch |
+
+## Deployment
+Vercel builds the `main` branch of this repository; every push to it updates the live
+address above. Settings in the Vercel project: `SITE_URL`, `BOOKING_MODE=mock`,
+`SITE_INDEXABLE=false`. The project is on the Hobby plan, which Vercel limits to personal or
+non-commercial use ([terms](https://vercel.com/legal/terms)): move to a paid plan or another
+host before this serves as the organisation's website. The live
+`inspire-wellbeing.org` site and its DNS have not been changed.
 
 ## Pages
 
