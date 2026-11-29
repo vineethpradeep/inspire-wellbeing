@@ -1,0 +1,76 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  margin-bottom: var(--space-14);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  max-width: var(--container-narrow);
+}
+
+.eyebrow {
+  color: var(--tone-text-soft);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-variation-settings: normal;
+  letter-spacing: 0.02em;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9);
+}
+
+.body {
+  max-width: var(--measure);
+  color: var(--tone-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+/* Centred composition, as on the template. */
+.center {
+  align-items: center;
+}
+
+.center .titles {
+  align-items: center;
+  text-align: center;
+}
+
+.center .titles p,
+.center .body {
+  text-align: center;
+}
+
+.center .aside {
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-15);
+  }
+
+  .split .aside {
+    align-items: flex-end;
+    max-width: 28rem;
+  }
+
+  .split .body {
+    text-align: right;
+  }
+}

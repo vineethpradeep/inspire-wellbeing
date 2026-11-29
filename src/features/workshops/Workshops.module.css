@@ -1,0 +1,80 @@
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-17);
+}
+
+.event {
+  display: grid;
+  gap: var(--space-11);
+  align-items: end;
+}
+
+.picture {
+  min-width: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.index {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.practices {
+  display: grid;
+  gap: var(--space-14) var(--space-8);
+}
+
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-9);
+  border-radius: var(--radius-lg);
+  background: var(--color-page);
+  scroll-margin-top: var(--header-offset);
+}
+
+.practice:target {
+  outline: var(--rule-width) solid var(--color-accent);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 768px) {
+  .practices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .event {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-15);
+  }
+
+  :global(li:nth-child(even)) .picture {
+    order: 2;
+  }
+}

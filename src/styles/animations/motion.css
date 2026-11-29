@@ -1,0 +1,231 @@
+/*
+ * Shared motion. Elements are only hidden before reveal when scripting is available
+ * and the visitor has not asked for reduced motion.
+ */
+@keyframes iw-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iw-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Hero entrance, from the template. */
+@keyframes iw-zoom-out {
+  from {
+    scale: var(--intro-zoom);
+  }
+}
+
+@keyframes iw-guide {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes iw-card-in {
+  from {
+    transform: translate3d(0, var(--rise-distance), 0) scale(1.1);
+  }
+}
+
+@keyframes iw-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
+    filter: blur(var(--reveal-blur));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes iw-wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes iw-wipe-up {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes iw-slide-down {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes iw-slide-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+/* Vector artwork. */
+@keyframes iw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes iw-breathe {
+  50% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+}
+
+/* Menu glyph, from three bars. */
+@keyframes iw-bar-top {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes iw-bar-middle {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes iw-bar-bottom {
+  from {
+    scale: 1 1;
+    opacity: 1;
+  }
+}
+
+@keyframes iw-menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--space-5) * -1), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iw-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal='up'],
+  [data-reveal='fade'] {
+    opacity: 0;
+    filter: blur(var(--reveal-blur));
+    transition:
+      opacity var(--duration-reveal) var(--ease-strong-out) var(--reveal-delay, 0s),
+      transform var(--duration-reveal) var(--ease-strong-out) var(--reveal-delay, 0s),
+      filter var(--duration-reveal) var(--ease-strong-out) var(--reveal-delay, 0s);
+  }
+
+  [data-reveal='up'] {
+    transform: translate3d(0, var(--reveal-distance), 0);
+  }
+
+  [data-reveal='image'] {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance-short), 0);
+    transition:
+      opacity var(--duration-nav) var(--ease-strong-out) calc(var(--duration-button) + var(--reveal-delay, 0s)),
+      transform var(--duration-nav) var(--ease-strong-out) calc(var(--duration-button) + var(--reveal-delay, 0s));
+  }
+
+  /* The wrapper is observed; its child turns, so the observed box keeps its size. */
+  [data-reveal='flip'] > * {
+    transform: rotateX(-90deg);
+    transition: transform var(--duration-flip) var(--ease-out) var(--reveal-delay, 0s);
+  }
+
+  [data-reveal='zoom'] {
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity var(--duration-nav) var(--ease-out),
+      transform var(--duration-nav) var(--ease-out);
+  }
+
+  [data-reveal='zoom'] [data-wipe] {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--duration-card) var(--ease-out) var(--stagger);
+  }
+
+  [data-reveal][data-visible='true'],
+  [data-reveal='flip'][data-visible='true'] > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  [data-reveal='zoom'][data-visible='true'] [data-wipe] {
+    clip-path: inset(0);
+  }
+
+  /* Keyboard users must always see what they focus. */
+  [data-reveal]:focus-within,
+  [data-reveal='flip']:focus-within > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  [data-reveal='zoom']:focus-within [data-wipe] {
+    clip-path: inset(0);
+  }
+}
+
+/* Desktop card-move: position follows scrolling, so the blur reveal is not needed. */
+@media (min-width: 992px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-rise] > li > [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  [data-animated] > [data-rise] > li {
+    translate: 0
+      calc(var(--rise-distance) * (1 - clamp(0, var(--progress) * var(--rise-total) - var(--order) * var(--rise-stagger), 1)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

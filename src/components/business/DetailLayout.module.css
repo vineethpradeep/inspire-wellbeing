@@ -1,0 +1,72 @@
+/* Shared by the service and session detail pages. */
+.detail {
+  padding-top: calc(var(--header-offset) + var(--space-15));
+  padding-bottom: var(--section-space);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-9);
+  max-width: var(--container-narrow);
+  margin: 0 auto var(--space-14);
+  text-align: center;
+}
+
+.head p {
+  text-align: center;
+}
+
+.index {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.picture {
+  max-height: 80svh;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-15);
+  margin-top: var(--space-15);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  align-self: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.main h2 {
+  font-size: var(--text-h3);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: var(--space-16);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}

@@ -1,0 +1,26 @@
+.notice {
+  display: flex;
+  gap: var(--space-7);
+  padding: var(--space-9);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+.icon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-variation-settings: normal;
+}
+
+.body {
+  margin-top: var(--space-4);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}

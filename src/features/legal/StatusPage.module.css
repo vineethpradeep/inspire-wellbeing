@@ -1,0 +1,41 @@
+/* The picture is a CSS background so the offline page needs no image request logic. */
+.page {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  background:
+    linear-gradient(90deg, var(--color-scrim-strong), var(--color-scrim)),
+    url('/assets/images/horizon.svg') center / cover,
+    var(--color-ink);
+  color: var(--color-white);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9);
+  padding-top: calc(var(--header-offset) + var(--space-9));
+  padding-bottom: var(--space-15);
+}
+
+.body p {
+  max-width: var(--measure);
+}
+
+.body .code {
+  font-family: var(--font-heading);
+  font-size: var(--text-display);
+  font-variation-settings: normal;
+  line-height: var(--leading-heading);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}

@@ -1,0 +1,49 @@
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--color-cream);
+  transition: box-shadow var(--duration-button) var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-sm);
+}
+
+.head,
+.body,
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7);
+  padding: var(--space-11) var(--space-9);
+}
+
+.body {
+  flex: 1;
+  border-block: var(--border-width) dashed var(--color-line);
+}
+
+.name {
+  font-size: var(--text-2xl);
+}
+
+.label {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.price {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-variation-settings: normal;
+  line-height: var(--leading-title);
+}
+
+.price[data-pending] {
+  font-size: var(--text-xl);
+}

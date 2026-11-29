@@ -1,0 +1,532 @@
+/* Home sections, in page order. */
+
+.overHero {
+  position: relative;
+  z-index: var(--z-base);
+  background: var(--color-page);
+}
+
+/* Practices: four columns under dashed rules. */
+.practices {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.practices > li > div {
+  height: 100%;
+}
+
+.practice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  height: 100%;
+  padding-top: var(--space-13);
+  border-top: var(--border-width) dashed var(--color-line);
+  transition: border-color var(--duration-menu) var(--ease-out);
+}
+
+/* The solid accent rule draws across the active column. */
+.practice::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--border-width) * -1) 0 auto;
+  height: var(--rule-width);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-line) var(--ease-strong-out);
+}
+
+.practiceIcon {
+  width: var(--icon-feature);
+  height: var(--icon-feature);
+  color: var(--color-text);
+  transition: color var(--duration-base) var(--ease-out);
+}
+
+.practices:not(:hover):not(:focus-within) > li:nth-child(2) .practice,
+.practices > li:hover .practice,
+.practices > li:focus-within .practice {
+  border-top-color: var(--color-clear);
+}
+
+.practices:not(:hover):not(:focus-within) > li:nth-child(2) .practice::before,
+.practices > li:hover .practice::before,
+.practices > li:focus-within .practice::before {
+  transform: scaleX(1);
+}
+
+.practices:not(:hover):not(:focus-within) > li:nth-child(2) .practiceIcon,
+.practices > li:hover .practiceIcon,
+.practices > li:focus-within .practiceIcon {
+  color: var(--color-accent);
+}
+
+.practiceGroup {
+  margin-top: var(--space-7);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+/* The heading link covers its whole column. */
+.cover {
+  text-decoration: none;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Expanding picture band. Without motion it rests as the finished capsule. */
+.bandSection {
+  padding-block: var(--section-space) 0;
+}
+
+.band {
+  --progress: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.bandFrame {
+  position: relative;
+  width: min(100%, calc(86.8% + 21% * var(--progress)));
+  height: clamp(20rem, 70svh, var(--band-height));
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) + (var(--radius-pill) - var(--radius-lg)) * var(--progress));
+  background: var(--color-ink);
+}
+
+.bandMedia {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.16) translateY(calc(6% - 12% * var(--progress)));
+}
+
+.bandPause {
+  position: absolute;
+  top: 6.2%;
+  left: 50%;
+  translate: -50%;
+}
+
+.bandLink {
+  position: absolute;
+  bottom: 6.2%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  padding: var(--space-3) var(--space-8) var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.bandLink:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* Services: photo cards three across. */
+.services {
+  display: grid;
+  gap: var(--space-9);
+}
+
+/*
+ * Template "offerings": the middle card of each row is open until another is
+ * hovered or focused. Touch screens show every summary.
+ */
+@media (hover: hover) {
+  .services > li {
+    --card-active: 0;
+    --card-zoom: 0;
+  }
+
+  .services:not(:hover):not(:focus-within) > li:nth-child(3n + 2),
+  .services > li:hover,
+  .services > li:focus-within {
+    --card-active: 1;
+    --card-zoom: 1;
+  }
+}
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-9);
+  max-width: var(--container-narrow);
+  margin: var(--space-17) auto 0;
+  text-align: center;
+}
+
+.statement p {
+  text-align: center;
+}
+
+.statementTitle {
+  font-size: var(--text-h3);
+}
+
+.glow {
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-circle);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 var(--space-4) var(--color-accent-tint), 0 0 var(--space-9) var(--space-4) var(--color-accent);
+}
+
+.textLink {
+  color: var(--color-accent);
+}
+
+.textLink:hover {
+  color: var(--color-text);
+}
+
+/* Two-column compositions. */
+.split {
+  display: grid;
+  gap: var(--space-13);
+  align-items: center;
+}
+
+.tagged {
+  position: relative;
+}
+
+.tag {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  right: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: fit-content;
+  padding: var(--space-4) var(--space-7);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.tag::before {
+  content: '';
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-circle);
+  background: var(--color-accent);
+}
+
+.features {
+  margin-bottom: var(--space-11);
+}
+
+.feature {
+  display: flex;
+  gap: var(--space-9);
+  padding-block: var(--space-9);
+  border-bottom: var(--border-width) dashed var(--color-line);
+}
+
+.feature svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.feature h3 {
+  margin-bottom: var(--space-4);
+}
+
+/* Process: dark section with rising columns. */
+.process {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  overflow: clip;
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* A leaf drawing in the open space above the Future Generations copy. */
+.sprigged {
+  position: relative;
+}
+
+.sprig {
+  position: absolute;
+  top: calc(var(--space-16) * -1);
+  right: var(--gutter);
+  display: none;
+  width: 9rem;
+  rotate: 16deg;
+  color: var(--color-accent);
+}
+
+/* Faded on the drawing, so the reveal wrapper keeps control of its own opacity. */
+.sprig svg {
+  opacity: 0.45;
+}
+
+@media (min-width: 992px) {
+  .sprig {
+    display: block;
+  }
+}
+
+.rings {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(100%, 56rem);
+  translate: -50% 0;
+  color: var(--color-line-guide);
+}
+
+.processHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-9);
+  margin-bottom: var(--space-15);
+  text-align: center;
+}
+
+.processHead p {
+  text-align: center;
+}
+
+.processEyebrow {
+  font-family: var(--font-heading);
+  font-variation-settings: normal;
+}
+
+.processTitle {
+  max-width: 56rem;
+  font-size: var(--text-h1);
+  line-height: var(--leading-heading);
+}
+
+.processColumns {
+  --progress: 1;
+  display: grid;
+  gap: var(--space-8);
+  align-items: stretch;
+}
+
+.processPicture {
+  position: relative;
+  min-height: 20rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.processPicture img {
+  object-fit: cover;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  scroll-margin-top: var(--header-offset);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-11);
+  border-radius: var(--radius);
+  background: var(--color-cream);
+}
+
+.down:hover {
+  translate: 0 var(--space-4);
+}
+
+.stepNumber {
+  color: var(--color-accent);
+  font-family: var(--font-accent);
+  font-size: var(--text-xl);
+  font-style: italic;
+  font-variation-settings: normal;
+}
+
+/* Corporate: the picture changes with the row being pointed at. */
+.showcase {
+  position: relative;
+  min-height: clamp(20rem, 70vw, 42rem);
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-cream);
+}
+
+.showcase > div {
+  position: absolute;
+  inset: 0;
+}
+
+.showcase img {
+  object-fit: cover;
+}
+
+.slideDown,
+.slideUp {
+  animation: iw-slide-down var(--duration-slide) var(--ease-strong-out) backwards;
+}
+
+.slideUp {
+  animation-name: iw-slide-up;
+}
+
+.checkColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-13);
+}
+
+.check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+  width: 100%;
+  padding: var(--space-9) 0;
+  border: 0;
+  border-bottom: var(--border-width) dashed var(--color-line);
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+  line-height: var(--leading-title);
+  text-align: left;
+  transition:
+    color var(--duration-base) var(--ease-out),
+    translate var(--duration-base) var(--ease-out);
+}
+
+.check::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(var(--border-width) * -1);
+  height: var(--border-width);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-button) var(--ease-strong-in-out);
+}
+
+.check[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+.check[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+.check svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+@media (min-width: 992px) {
+  .check[aria-pressed='true'] {
+    translate: var(--space-7) 0;
+  }
+
+  .check {
+    width: calc(100% - var(--space-7));
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.schedule {
+  border-top: var(--border-width) dashed var(--color-line);
+}
+
+/* Community: staggered columns. */
+.staggered {
+  --progress: 1;
+  display: grid;
+  gap: var(--space-9);
+}
+
+@media (min-width: 640px) {
+  .practices,
+  .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .staggered {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-bottom: var(--space-17);
+  }
+
+  .staggered li:nth-child(odd) {
+    transform: translateY(calc(6.25rem * var(--progress)));
+  }
+
+  .staggered li:nth-child(even) {
+    transform: translateY(calc(4.25rem * (1 - var(--progress))));
+  }
+}
+
+@media (min-width: 992px) {
+  .practices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-15);
+  }
+
+  .processColumns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Template "card-move-v2": the columns arrive one after another. */
+  .processColumns[data-animated] > * {
+    translate: 0
+      calc(var(--rise-distance) * (1 - clamp(0, var(--progress) * 3.4 - var(--order, 0) * 1.2, 1)));
+  }
+
+  .processColumns > :nth-child(2) {
+    --order: 1;
+  }
+
+  .processColumns > :nth-child(3) {
+    --order: 2;
+  }
+}

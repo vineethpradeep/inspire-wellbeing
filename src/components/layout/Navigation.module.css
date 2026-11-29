@@ -1,0 +1,58 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Not positioned, so panels span the whole header bar. */
+.item {
+  display: flex;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--header-height);
+  padding-inline: var(--space-5);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.35em;
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    text-decoration-color var(--duration-base) var(--ease-standard);
+}
+
+.link:hover,
+.link[aria-expanded='true'],
+.link[aria-current='page'],
+.link[data-current] {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.link:focus-visible {
+  outline-offset: calc(var(--space-4) * -1);
+}
+
+.chevron {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  position: absolute;
+  inset: 100% 0 auto;
+  animation: iw-wipe-down var(--duration-menu) var(--ease-strong-in-out);
+}
+
+.panel[data-state='closing'] {
+  animation: iw-wipe-up var(--duration-base) var(--ease-strong-in-out) forwards;
+}

@@ -1,0 +1,32 @@
+/* Decorative vector artwork. It never receives pointer events or covers content. */
+.art {
+  display: block;
+  pointer-events: none;
+}
+
+.breathe circle {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .draw path {
+    stroke-dasharray: 1;
+    animation: iw-draw var(--duration-guides) var(--ease-out) backwards;
+  }
+
+  /* Inside a scroll reveal, drawing waits until the artwork is on screen. */
+  [data-visible='false'] .draw path {
+    animation-name: none;
+    stroke-dashoffset: 1;
+  }
+
+  [data-visible='false'] .breathe circle {
+    animation-name: none;
+  }
+
+  .breathe circle {
+    /* One breath, finished within five seconds, so it needs no pause control. */
+    animation: iw-breathe var(--duration-breathe) var(--ease-standard) calc(var(--ring) * 0.2s);
+  }
+}

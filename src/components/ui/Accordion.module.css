@@ -1,0 +1,64 @@
+.item {
+  border-bottom: var(--border-width) dashed var(--tone-line);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-9);
+  min-height: var(--tap-target);
+  padding-block: var(--space-9);
+  color: var(--tone-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+  line-height: var(--leading-title);
+  list-style: none;
+  cursor: pointer;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.summary:hover,
+.item[open] .summary {
+  color: var(--tone-accent);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.marker {
+  position: relative;
+  flex: none;
+  width: var(--space-7);
+  height: var(--space-7);
+}
+
+.marker::before,
+.marker::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - var(--border-width)) 0 auto;
+  height: var(--rule-width);
+  background: currentColor;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.marker::after {
+  transform: rotate(90deg);
+}
+
+.item[open] .marker::after {
+  transform: rotate(0deg);
+}
+
+.body {
+  max-width: var(--measure);
+  padding-bottom: var(--space-9);
+  color: var(--tone-text-soft);
+}
+
+.item[open] .body {
+  animation: iw-menu-in var(--duration-base) var(--ease-out);
+}

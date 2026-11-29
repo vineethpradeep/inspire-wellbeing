@@ -1,0 +1,6 @@
+/* "backwards" avoids leaving a filter behind, which would break fixed positioning. */
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: iw-page-enter var(--duration-page) var(--ease-out) backwards;
+  }
+}

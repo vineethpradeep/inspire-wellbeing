@@ -1,0 +1,59 @@
+.root {
+  min-width: 0;
+}
+
+.track {
+  display: grid;
+  grid-auto-columns: min(100%, 36rem);
+  grid-auto-flow: column;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+.slide {
+  min-width: 0;
+  list-style: none;
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+  padding: var(--space-9) var(--gutter) 0;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: var(--space-14);
+  height: var(--space-14);
+  border: var(--border-width) solid var(--tone-line);
+  border-radius: var(--radius-circle);
+  background: var(--color-white);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.control:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.control:disabled {
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}

@@ -1,0 +1,90 @@
+/* Template: flush 58px bar on phones; from 992px a floating 68px bar that widens on scroll. */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  padding: var(--header-gap) var(--gutter) 0;
+  transition: padding var(--duration-nav) var(--ease-strong-out);
+}
+
+.bar {
+  max-width: var(--container);
+  margin-inline: auto;
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--color-text);
+  box-shadow: 0 0 0 0 var(--color-clear);
+  transition:
+    max-width var(--duration-nav) var(--ease-strong-out),
+    border-radius var(--duration-nav) var(--ease-strong-out),
+    box-shadow var(--duration-nav) var(--ease-strong-out);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-7);
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--space-10) var(--space-4);
+  transition: padding var(--duration-nav) var(--ease-strong-out);
+}
+
+.header[data-scrolled='true'] {
+  padding: 0;
+}
+
+.header[data-scrolled='true'] .bar {
+  max-width: 100%;
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.header[data-scrolled='true'] .inner {
+  padding-inline: var(--gutter);
+}
+
+.desktop {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.cta {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .header {
+    padding: 0;
+  }
+
+  .bar {
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .inner,
+  .header[data-scrolled='true'] .inner {
+    padding-inline: var(--gutter) var(--space-5);
+  }
+}
+
+@media (min-width: 768px) {
+  .cta {
+    display: block;
+  }
+}
+
+@media (min-width: 1200px) {
+  .desktop {
+    display: block;
+  }
+}

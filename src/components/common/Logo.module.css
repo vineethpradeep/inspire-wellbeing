@@ -1,0 +1,28 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--tap-target);
+  color: var(--tone-text);
+  text-decoration: none;
+}
+
+.mark {
+  flex: none;
+  color: var(--tone-accent);
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-variation-settings: normal;
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-heading);
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .name {
+    font-size: var(--text-base);
+  }
+}

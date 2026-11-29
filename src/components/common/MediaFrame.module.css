@@ -1,0 +1,66 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+
+.soft {
+  border-radius: var(--radius);
+}
+
+.rounded {
+  border-radius: var(--radius-lg);
+}
+
+.capsule {
+  border-radius: var(--radius-pill);
+}
+
+.circle {
+  border-radius: var(--radius-circle);
+}
+
+.card {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 992px) {
+  .card {
+    aspect-ratio: 6 / 5;
+  }
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.square {
+  aspect-ratio: 1;
+}
+
+.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform var(--duration-nav) var(--ease-out);
+}
+
+/* Cards opt into the hover zoom by setting data-zoom. */
+:global([data-zoom]:hover) .image,
+:global([data-zoom]:focus-within) .image {
+  transform: scale(var(--hover-zoom));
+}

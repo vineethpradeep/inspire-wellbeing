@@ -1,0 +1,90 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-9) var(--space-2) var(--space-4);
+  border: 0;
+  border-bottom: var(--border-width) dashed var(--color-line);
+  border-radius: 0;
+  background: var(--color-clear);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  text-align: left;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+.control:hover {
+  border-bottom-color: var(--color-text);
+}
+
+.control:focus-visible {
+  border-bottom: var(--rule-width) solid var(--color-accent);
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: 0;
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  background: var(--color-surface);
+}
+
+.control[aria-invalid='true'] {
+  border-bottom: var(--rule-width) solid var(--color-accent);
+  background: var(--color-accent-tint);
+}
+
+textarea.control {
+  min-height: var(--space-20);
+  padding-top: var(--space-11);
+  resize: vertical;
+}
+
+.label {
+  position: absolute;
+  top: var(--space-9);
+  left: var(--space-2);
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-text-soft);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.control:focus ~ .label,
+.control:not(:placeholder-shown):is(input, textarea) ~ .label,
+.field:focus-within .label,
+.field[data-filled] .label {
+  transform: translateY(calc(var(--space-7) * -1)) scale(0.75);
+}
+
+.optional {
+  color: var(--color-text-soft);
+}
+
+.hint {
+  color: var(--tone-text-soft);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}

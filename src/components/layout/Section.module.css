@@ -1,0 +1,20 @@
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+  background-color: var(--tone-bg);
+  color: var(--tone-text);
+  overflow: clip;
+}
+
+/* Consecutive page-tone sections share one gap, as in the template. */
+.section[data-tone='page']:has(+ section[data-tone='page']) {
+  padding-bottom: 0;
+}
+
+.top {
+  padding-top: 0;
+}
+
+.bottom {
+  padding-bottom: 0;
+}

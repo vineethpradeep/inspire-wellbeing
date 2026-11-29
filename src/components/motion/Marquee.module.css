@@ -1,0 +1,101 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+.label {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-9) var(--space-11);
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+}
+
+/* On phones the strip takes the second line, leaving room for the pause button. */
+.viewport {
+  flex: 1 1 calc(100% - var(--tap-target) - var(--space-7));
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: iw-marquee var(--duration-marquee) linear infinite;
+}
+
+.root[data-paused='true'] .track,
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.set {
+  display: flex;
+  align-items: stretch;
+}
+
+.set > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  min-width: var(--space-23);
+  min-height: var(--space-16);
+  padding-inline: var(--space-11);
+  border-right: var(--border-width) solid var(--color-border);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+  white-space: nowrap;
+}
+
+.toggle {
+  align-self: center;
+  margin-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .label {
+    flex: 0 0 auto;
+  }
+
+  .viewport {
+    flex-basis: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    width: 100%;
+    animation: none;
+  }
+
+  .set {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  /* A still list needs less height than the moving strip. */
+  .set > * {
+    flex: 1 1 var(--space-22);
+    min-width: 0;
+    min-height: var(--space-15);
+  }
+
+  .set + .set,
+  .toggle {
+    display: none;
+  }
+}

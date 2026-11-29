@@ -1,0 +1,21 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  border-bottom: var(--border-width) dashed var(--color-line);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.list svg {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+}

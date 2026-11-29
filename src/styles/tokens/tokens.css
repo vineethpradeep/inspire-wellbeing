@@ -1,0 +1,200 @@
+/*
+ * Design tokens: the single source of visual values.
+ * Source: DESIGN.md (Auravell). Values marked "template" were measured on
+ * auravell.webflow.io where DESIGN.md does not list them.
+ */
+:root {
+  /* Palette (DESIGN.md) */
+  --color-1: #2a2b2f; /* text primary */
+  --color-2: #5e6068; /* text secondary */
+  --color-3: #99582a; /* accent */
+  --color-4: #d7d2c8; /* border */
+  --color-5: #dddddd; /* surface */
+  --color-6: #f5ede1; /* cream background */
+  --color-7: #ffffff; /* white */
+  /* Template style guide neutrals */
+  --color-page: #fef9ef;
+  --color-ink: #17181a;
+
+  --color-text: var(--color-1);
+  --color-text-soft: var(--color-2);
+  --color-accent: var(--color-3);
+  --color-border: var(--color-4);
+  --color-surface: var(--color-5);
+  --color-cream: var(--color-6);
+  --color-white: var(--color-7);
+  --color-line: rgb(0 0 0 / 20%); /* template dashed rules */
+  --color-line-inverse: rgb(255 255 255 / 22%);
+  --color-line-guide: rgb(255 255 255 / 15%); /* template hero guides */
+  --color-scrim-hero: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  --color-accent-tint: color-mix(in srgb, var(--color-3) 8%, transparent);
+  --color-accent-deep: color-mix(in srgb, var(--color-3) 78%, var(--color-ink));
+  --color-scrim: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  --color-scrim-soft: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --color-scrim-strong: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  --color-clear: transparent;
+
+  /* Typography: Playfair Display headings, Lora italic accents, Inter Display body */
+  --font-heading: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --font-accent: var(--font-lora), Lora, Georgia, serif;
+  --font-body: var(--font-inter), 'Inter Display', Inter, system-ui, sans-serif;
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 1rem; /* 16 */
+  --text-base: 1rem; /* template body: 16, then 18 from 1280px */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 2rem; /* 32 */
+  --text-3xl: 2.875rem; /* 46 */
+  --text-4xl: 3.75rem; /* 60 */
+  --text-h1: 2.375rem; /* template 38 */
+  --text-h2: 1.875rem; /* template 30 */
+  --text-h3: 1.25rem; /* template 20 */
+  --text-display: clamp(4.5rem, 2rem + 12vw, 11rem); /* template page titles */
+  --weight: 400;
+  --leading-heading: 1.1;
+  --leading-title: 1.2;
+  --leading-subtitle: 1.4;
+  --leading-body: 1.4;
+  --tracking-heading: -0.0608rem; /* template -0.97px, -2px from 992px */
+  --tracking-subheading: -0.0556rem; /* template -0.89px */
+  --tracking-eyebrow: 0.0625rem; /* template 1px */
+  --tracking-body: -0.0056rem;
+  --measure: 36rem;
+
+  /* Spacing (DESIGN.md scale) */
+  --space-1: 0.0625rem;
+  --space-2: 0.25rem;
+  --space-3: 0.3125rem;
+  --space-4: 0.5rem;
+  --space-5: 0.75rem;
+  --space-6: 0.875rem;
+  --space-7: 1rem;
+  --space-8: 1.25rem;
+  --space-9: 1.5rem;
+  --space-10: 1.875rem;
+  --space-11: 2rem;
+  --space-12: 2.1875rem;
+  --space-13: 2.5rem;
+  --space-14: 3rem;
+  --space-15: 4rem;
+  --space-16: 5.75rem;
+  --space-17: 6.75rem;
+  --space-18: 8.75rem;
+  --space-19: 9.125rem;
+  --space-20: 10rem;
+  --space-21: 10.25rem;
+  --space-22: 12.75rem;
+  --space-23: 16rem;
+  --space-24: 17.8125rem;
+
+  /* Layout */
+  --container: 97.5rem; /* template 1560px */
+  --container-narrow: 50rem;
+  --gutter: var(--space-8); /* template 20, then 32 */
+  --section-space: 4.375rem; /* template 70, then 164 from 992px */
+  --header-height: 3.625rem; /* template 58, then 68 */
+  --header-gap: 0rem; /* floating gap from 992px */
+  --header-offset: calc(var(--header-height) + var(--header-gap) + var(--space-8));
+  --tap-target: 2.75rem;
+  /* Circular controls: width and height always come from one token. */
+  --circle-sm: 2rem;
+  --circle-md: var(--tap-target);
+  --circle-lg: 5.25rem; /* template scroll button 84 */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-menu: 0.8125rem; /* template menu arrow 13 */
+  --icon-feature: 2.75rem; /* template programme icon 44 */
+  --menu-media-height: 12.375rem; /* template 198 */
+  --band-height: 39.25rem; /* template 628 */
+  --control-height: 4rem; /* template inputs 64px */
+  --widget-height: 93.75rem; /* 1500px, as in TeamUp's embed example */
+
+  /* Shape and elevation (DESIGN.md) */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-circle: 50%;
+  --radius-pill: 31.25rem; /* template media pill */
+  --shadow-sm: 0 4px 30px 0 rgb(0 0 0 / 10%);
+  --border-width: 1px;
+  --rule-width: 2px;
+  --focus-width: 2px;
+
+  /* Motion: values read from the template's GSAP settings. */
+  --duration-fast: 0.2s;
+  --duration-base: 0.3s;
+  --duration-button: 0.4s;
+  --duration-menu: 0.45s;
+  --duration-line: 0.5s;
+  --duration-nav: 0.6s;
+  --duration-slide: 0.65s;
+  --duration-reveal: 0.8s;
+  --duration-card: 1s;
+  --duration-flip: 1.1s;
+  --duration-intro: 1.4s;
+  --duration-guides: 2s;
+  --duration-page: 0.6s;
+  --duration-marquee: 30s;
+  --duration-breathe: 4s;
+  --duration-shimmer: 1.6s;
+  --stagger: 0.2s;
+  --stagger-guides: 0.15s;
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); /* GSAP power2.out */
+  --ease-strong-out: cubic-bezier(0.165, 0.84, 0.44, 1); /* GSAP power3.out */
+  --ease-strong-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* GSAP power3.inOut */
+  --reveal-distance: 5rem; /* 80px */
+  --reveal-distance-short: 3.125rem; /* 50px, pictures */
+  --reveal-blur: 20px;
+  --rise-distance: 12.5rem; /* 200px, scroll-linked cards */
+  --hover-zoom: 1.15;
+  --intro-zoom: 1.2;
+
+  /* Stacking */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-header: 50;
+  --z-overlay: 60;
+  --z-skip: 70;
+
+  /*
+   * Breakpoints (template). CSS media queries cannot read custom properties,
+   * so use these literals: 480px, 768px, 992px, 1280px, 1440px, 1920px.
+   */
+}
+
+@media (min-width: 480px) {
+  :root {
+    --text-h1: 2.625rem; /* 42 */
+    --text-h2: var(--text-2xl);
+    --text-h3: 1.375rem; /* 22 */
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-11);
+    --tracking-heading: -0.0694rem;
+    --tracking-subheading: -0.0669rem;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --text-h1: var(--text-4xl);
+    --text-h2: var(--text-3xl);
+    --text-h3: var(--text-xl);
+    --tracking-heading: -0.125rem;
+    --tracking-subheading: -0.125rem;
+    --section-space: var(--space-21);
+    --header-height: 4.25rem;
+    --header-gap: var(--space-9);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --text-base: 1.125rem;
+    --text-h1: 4.5rem; /* 72 */
+    --text-h2: 3.5rem; /* 56 */
+  }
+}

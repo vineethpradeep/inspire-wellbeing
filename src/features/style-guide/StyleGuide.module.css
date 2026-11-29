@@ -1,0 +1,122 @@
+.block {
+  display: grid;
+  gap: var(--space-11);
+  padding-top: var(--space-9);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.title {
+  font-size: var(--text-h3);
+}
+
+.content,
+.controls {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-11);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--space-18), 1fr));
+  gap: var(--space-8);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.swatch strong {
+  color: var(--color-text);
+  font-weight: var(--weight);
+}
+
+.chip {
+  display: block;
+  height: var(--space-18);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.type {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-9);
+  border-bottom: var(--border-width) dashed var(--color-line);
+}
+
+.typeToken {
+  font-size: var(--text-xs);
+}
+
+.sample {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  line-height: var(--leading-title);
+}
+
+.sample[data-face='heading'] {
+  font-family: var(--font-heading);
+  font-variation-settings: normal;
+}
+
+.sample[data-face='accent'] {
+  color: var(--color-accent);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-variation-settings: normal;
+}
+
+.shadow {
+  padding: var(--space-15) var(--space-9);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.dark {
+  padding: var(--space-11);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-9);
+  align-items: start;
+}
+
+.calendar {
+  max-width: 40rem;
+}
+
+@media (min-width: 768px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-15);
+  }
+}

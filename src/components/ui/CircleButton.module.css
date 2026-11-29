@@ -1,0 +1,51 @@
+.circle {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-circle);
+  color: var(--color-text);
+  line-height: 0;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    translate var(--duration-base) var(--ease-out);
+}
+
+.sm {
+  --circle-size: var(--circle-sm);
+}
+
+/* Small circles keep a full-size touch area. */
+.sm::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--circle-sm) - var(--tap-target)) / 2);
+}
+
+.md {
+  --circle-size: var(--circle-md);
+}
+
+.lg {
+  --circle-size: var(--circle-lg);
+}
+
+.light {
+  background: var(--color-white);
+}
+
+.cream {
+  background: var(--color-cream);
+}
+
+.circle:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+}

@@ -1,0 +1,60 @@
+.icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 1.3125rem; /* template 21 */
+  height: 1.125rem;
+}
+
+.icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--rule-width);
+  background: currentColor;
+}
+
+.icon span:nth-child(1) {
+  top: 0;
+}
+
+.icon span:nth-child(2) {
+  top: 0.5rem;
+}
+
+.icon span:nth-child(3) {
+  top: 1rem;
+  width: 52%;
+}
+
+/* Open: the two long bars cross and the short one folds away. */
+.open span:nth-child(1) {
+  translate: 0 0.25rem;
+  rotate: 45deg;
+  animation: iw-bar-top var(--duration-menu) var(--ease-strong-in-out) backwards;
+}
+
+.open span:nth-child(2) {
+  translate: 0 -0.25rem;
+  rotate: -45deg;
+  animation: iw-bar-middle var(--duration-menu) var(--ease-strong-in-out) backwards;
+}
+
+.open span:nth-child(3) {
+  scale: 0 1;
+  opacity: 0;
+  animation: iw-bar-bottom var(--duration-base) var(--ease-strong-in-out) backwards;
+}
+
+.closing span {
+  translate: none;
+  rotate: none;
+  scale: none;
+  opacity: 1;
+  animation: none;
+  transition:
+    translate var(--duration-base) var(--ease-strong-in-out),
+    rotate var(--duration-base) var(--ease-strong-in-out),
+    scale var(--duration-base) var(--ease-strong-in-out),
+    opacity var(--duration-base) var(--ease-strong-in-out);
+}

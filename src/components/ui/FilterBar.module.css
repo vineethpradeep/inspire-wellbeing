@@ -1,0 +1,43 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter {
+  min-height: var(--tap-target);
+  padding-inline: var(--space-2);
+  border: 0;
+  border-bottom: var(--border-width) solid transparent;
+  background: none;
+  color: var(--tone-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-variation-settings: normal;
+  transition:
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.filter + .filter {
+  position: relative;
+  margin-left: var(--space-13);
+}
+
+.filter + .filter::before {
+  content: '//';
+  content: '//' / '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--space-5));
+  color: var(--tone-text-soft);
+  transform: translateY(-50%);
+}
+
+.filter:hover {
+  border-bottom-color: var(--tone-accent);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--tone-accent);
+}

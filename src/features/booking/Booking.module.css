@@ -1,0 +1,67 @@
+/* Wrapper for booking views that follow a page heading. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-11);
+  padding-bottom: var(--section-space);
+}
+
+/* Loading states render without a heading, so they clear the header themselves. */
+.loading {
+  padding-top: calc(var(--header-offset) + var(--space-15));
+  padding-bottom: var(--section-space);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-8);
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding: var(--space-9) var(--space-7);
+  border-top: var(--rule-width) dashed var(--color-line);
+  color: var(--color-text);
+  counter-increment: step;
+  transition:
+    background-color var(--duration-button) var(--ease-out),
+    border-color var(--duration-button) var(--ease-out);
+}
+
+.steps li:hover {
+  border-top: var(--rule-width) solid var(--color-accent);
+  background: var(--color-accent-tint);
+}
+
+.steps li::before {
+  display: block;
+  margin-bottom: var(--space-7);
+  color: var(--color-accent);
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-accent);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  font-variation-settings: normal;
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

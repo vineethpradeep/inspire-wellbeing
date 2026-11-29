@@ -1,0 +1,27 @@
+.table {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-9);
+  padding-block: var(--space-7);
+  border-bottom: var(--border-width) dashed var(--color-line);
+}
+
+.row dt {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-variation-settings: normal;
+}
+
+.row dd {
+  min-width: 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-align: right;
+}

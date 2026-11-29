@@ -1,0 +1,13 @@
+/* "xl" keeps the element's own size from the global styles. */
+.xl {
+  max-width: 100%;
+}
+
+.lg {
+  font-size: var(--text-h3);
+}
+
+.md {
+  font-size: var(--text-xl);
+  letter-spacing: normal;
+}

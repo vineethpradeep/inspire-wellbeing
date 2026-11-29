@@ -1,0 +1,108 @@
+.button {
+  --button-bg: var(--color-accent);
+  --button-text: var(--color-white);
+  --button-sheet: var(--color-ink);
+  --button-hover-text: var(--color-white);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-14);
+  padding: var(--space-5) var(--space-9);
+  overflow: hidden;
+  border: var(--border-width) solid var(--button-bg);
+  border-radius: var(--radius);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  text-align: center;
+  text-decoration: none;
+  isolation: isolate;
+  transition: color var(--duration-button) var(--ease-out);
+}
+
+.outline {
+  --button-bg: transparent;
+  --button-text: var(--tone-text);
+  --button-sheet: var(--color-accent);
+  border-color: var(--tone-accent);
+}
+
+.light {
+  --button-bg: var(--color-white);
+  --button-text: var(--color-accent);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 0;
+  background: var(--button-sheet);
+  transition: width var(--duration-button) var(--ease-out);
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.label {
+  transform: translateX(calc(var(--space-4) * -1));
+  transition: transform var(--duration-button) var(--ease-out);
+}
+
+.iconStart,
+.iconEnd {
+  flex: none;
+  transition: transform var(--duration-button) var(--ease-out);
+}
+
+.iconStart {
+  transform: scale(0);
+}
+
+.iconEnd {
+  transform: translateX(calc(var(--space-4) * -1));
+}
+
+.button:hover:not(:disabled),
+.button:focus-visible {
+  color: var(--button-hover-text);
+}
+
+.button:hover:not(:disabled) .overlay,
+.button:focus-visible .overlay {
+  width: 100%;
+}
+
+.button:hover:not(:disabled) .label,
+.button:focus-visible .label {
+  transform: translateX(var(--space-4));
+}
+
+.button:hover:not(:disabled) .iconStart,
+.button:focus-visible .iconStart {
+  transform: translateX(var(--space-4)) scale(1);
+}
+
+.button:hover:not(:disabled) .iconEnd,
+.button:focus-visible .iconEnd {
+  transform: scale(0);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(var(--border-width));
+}
+
+.button:disabled {
+  border-color: var(--color-surface);
+  background: var(--color-surface);
+  color: var(--color-text-soft);
+}
+
+.block {
+  width: 100%;
+}

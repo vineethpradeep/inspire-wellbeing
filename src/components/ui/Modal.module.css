@@ -1,0 +1,70 @@
+.dialog {
+  width: min(100% - var(--space-11), var(--container-narrow) * 0.7);
+  max-height: calc(100dvh - var(--space-13));
+  margin: auto;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-clear);
+  box-shadow: var(--shadow-sm);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+  backdrop-filter: blur(var(--space-4));
+}
+
+.dialog[open] {
+  animation: iw-menu-in var(--duration-base) var(--ease-out) backwards;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  padding: var(--space-9);
+  background: var(--color-page);
+}
+
+.body ol {
+  padding-inline-start: 1.25em;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-7);
+  padding-bottom: var(--space-7);
+  border-bottom: var(--border-width) dashed var(--color-line);
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-circle);
+  background: var(--color-white);
+  color: var(--color-text);
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.close:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding: var(--space-13);
+  }
+}

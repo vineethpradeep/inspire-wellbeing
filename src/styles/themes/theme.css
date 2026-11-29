@@ -1,0 +1,44 @@
+/* Section tones. Components read --tone-* so they work on light, cream and dark sections. */
+:root,
+[data-tone] {
+  --tone-bg: var(--color-page);
+  --tone-panel: var(--color-cream);
+  --tone-text: var(--color-text);
+  --tone-text-soft: var(--color-text-soft);
+  --tone-accent: var(--color-accent);
+  --tone-line: var(--color-line);
+  --tone-border: var(--color-border);
+  --focus-color: var(--color-accent);
+}
+
+[data-tone='cream'] {
+  --tone-bg: var(--color-cream);
+  --tone-panel: var(--color-page);
+}
+
+[data-tone='white'] {
+  --tone-bg: var(--color-white);
+  --tone-panel: var(--color-cream);
+}
+
+[data-tone='dark'] {
+  --tone-bg: var(--color-ink);
+  --tone-panel: var(--color-cream);
+  --tone-text: var(--color-white);
+  --tone-text-soft: var(--color-border);
+  --tone-accent: var(--color-white);
+  --tone-line: var(--color-line-inverse);
+  --tone-border: var(--color-line-inverse);
+  --focus-color: var(--color-white);
+}
+
+/* A light panel placed on a dark section restores dark text. */
+[data-panel] {
+  --tone-text: var(--color-text);
+  --tone-text-soft: var(--color-text-soft);
+  --tone-accent: var(--color-accent);
+  --tone-line: var(--color-line);
+  --tone-border: var(--color-border);
+  --focus-color: var(--color-accent);
+  color: var(--tone-text);
+}

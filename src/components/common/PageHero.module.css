@@ -1,0 +1,135 @@
+.plain {
+  padding-top: calc(var(--header-offset) + var(--space-15));
+}
+
+.plain h1 {
+  max-width: 52rem;
+}
+
+.giant {
+  padding-top: calc(var(--header-offset) + var(--space-14));
+  padding-bottom: var(--space-11);
+}
+
+.giantTitle {
+  font-family: var(--font-accent);
+  font-size: var(--text-display);
+  font-style: italic;
+  font-variation-settings: normal;
+  line-height: var(--leading-heading);
+}
+
+.giantTitle em {
+  color: inherit;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(70svh, 32rem);
+  overflow: clip;
+  background: var(--color-ink);
+  color: var(--color-white);
+  isolation: isolate;
+}
+
+.banner[data-variant='lead'] {
+  align-items: flex-end;
+  min-height: max(100svh, 38rem);
+}
+
+.media {
+  z-index: -3;
+  object-fit: cover;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(var(--color-scrim), var(--color-scrim-strong));
+}
+
+/* Narrow screens have text across the whole picture; wider ones only on the left. */
+@media (min-width: 992px) {
+  .banner[data-variant='lead'] .shade {
+    background: linear-gradient(90deg, var(--color-scrim-strong), var(--color-scrim-soft));
+  }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+}
+
+.lines span {
+  width: var(--border-width);
+  background: var(--color-line-inverse);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-9);
+  padding-top: calc(var(--header-offset) + var(--space-9));
+  padding-bottom: var(--space-15);
+  text-align: center;
+}
+
+.content p {
+  text-align: center;
+}
+
+.banner[data-variant='lead'] .content {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.banner[data-variant='lead'] .content p {
+  text-align: left;
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-variation-settings: normal;
+}
+
+.title {
+  max-width: 46rem;
+}
+
+/* The accent colour is too faint over a picture. */
+.title em {
+  color: inherit;
+}
+
+.body {
+  max-width: var(--measure);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .content > * {
+    animation: iw-rise var(--duration-reveal) var(--ease-out) backwards;
+  }
+
+  .content > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .content > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+}

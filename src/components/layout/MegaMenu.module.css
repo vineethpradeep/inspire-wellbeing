@@ -1,0 +1,261 @@
+/* Measured on the template: full bar width, 4px accent foot, 447 / 408 / 455 columns. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 31.5rem) minmax(0, 25.5rem) minmax(0, 31.5rem);
+  justify-content: space-between;
+  gap: var(--space-10);
+  max-height: calc(100dvh - var(--header-height) - var(--header-gap) - var(--space-5));
+  padding: var(--space-11);
+  overflow-y: auto;
+  border-top: var(--border-width) solid var(--color-line);
+  border-bottom: var(--space-2) solid var(--color-accent);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.primary,
+.secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-9);
+  padding: var(--space-9);
+  border-radius: var(--radius);
+}
+
+.primary {
+  background: var(--color-cream);
+}
+
+.secondary {
+  padding-inline: 0;
+}
+
+.heading {
+  color: var(--color-text);
+  font-size: var(--text-base);
+}
+
+.list,
+.tree {
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.row,
+.tree li {
+  position: relative;
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* The accent rule that draws across a row. */
+.row::after,
+.treeLink::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(var(--border-width) * -1);
+  height: var(--border-width);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-button) var(--ease-strong-out);
+}
+
+.row:hover::after,
+.row:focus-within::after,
+.row[data-active='true']::after,
+.treeLink:hover::after,
+.treeLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.link,
+.treeLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 3.75rem; /* template row 60 */
+  padding-block: var(--space-7);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-variation-settings: normal;
+  line-height: var(--leading-subtitle);
+  text-decoration: none;
+}
+
+.link {
+  flex: 1;
+}
+
+.treeLink {
+  position: relative;
+}
+
+.arrow {
+  flex: none;
+  width: var(--icon-menu);
+  height: var(--icon-menu);
+  /* The glyph fills its box, like the template's 13px arrow. */
+  scale: 1.7;
+  color: var(--color-line);
+  transition:
+    rotate var(--duration-button) var(--ease-strong-out),
+    color var(--duration-base) var(--ease-standard);
+}
+
+.row:hover .arrow,
+.row:focus-within .arrow,
+.row[data-active='true'] .arrow,
+.treeLink:hover .arrow,
+.treeLink:focus-visible .arrow {
+  rotate: 45deg;
+  color: var(--color-accent);
+}
+
+/* Square touch area around the arrow; deliberately no visible circle, as in the template. */
+.expand {
+  display: grid;
+  flex: none;
+  place-items: center end;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: auto;
+  font-size: var(--text-sm);
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--color-text);
+}
+
+.socialLink:hover {
+  color: var(--color-accent);
+}
+
+.swap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  animation: iw-menu-in var(--duration-button) var(--ease-strong-out);
+}
+
+.description {
+  font-size: var(--text-sm);
+}
+
+/* Third level and deeper: indented under their parent. */
+.tree .tree {
+  margin-left: var(--space-7);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.tree .tree li:last-child {
+  border-bottom: 0;
+}
+
+.tree .tree .treeLink {
+  min-height: var(--tap-target);
+  padding-block: var(--space-4);
+  color: var(--color-text-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.tree .tree .treeLink:hover {
+  color: var(--color-accent);
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  padding: var(--space-11) var(--space-9);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-white);
+  text-align: center;
+  text-decoration: none;
+  isolation: isolate;
+  transition: background-color var(--duration-button) var(--ease-out);
+}
+
+.feature:hover {
+  background: var(--color-accent-deep);
+}
+
+.featureArt {
+  position: absolute;
+  top: calc(var(--space-9) * -1);
+  right: calc(var(--space-11) * -1);
+  z-index: -1;
+  width: 62%;
+  rotate: 24deg;
+  opacity: 0.22;
+}
+
+.featureTitle {
+  max-width: var(--space-24);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+  line-height: var(--leading-title);
+}
+
+.featureMedia {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: var(--menu-media-height);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+.featureMedia img {
+  object-fit: cover;
+  transition: transform var(--duration-nav) var(--ease-out);
+}
+
+.feature:hover .featureMedia img {
+  transform: scale(var(--hover-zoom));
+}
+
+.featureMeta {
+  white-space: pre-wrap;
+}
+
+@media (min-width: 1440px) {
+  .primary {
+    padding: var(--space-13) var(--space-14);
+  }
+
+  .secondary {
+    padding-block: var(--space-13);
+  }
+
+  .feature {
+    padding: var(--space-14) var(--space-14);
+  }
+}

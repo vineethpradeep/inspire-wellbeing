@@ -1,0 +1,254 @@
+.hero {
+  --progress: 0.5;
+  position: relative;
+  display: flex;
+  overflow: clip;
+  background: var(--color-ink);
+  color: var(--color-white);
+  isolation: isolate;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+/* Keeps the figure in the footage on narrow screens. */
+@media (max-width: 767px) {
+  .media {
+    --media-position: 20% center;
+  }
+}
+
+/* Taller than its frame and centred; drifts from -10% to 10% over the page. */
+.parallax {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 120%;
+  transform: translate3d(0, calc(-10% + 20% * var(--progress)), 0);
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    60deg,
+    var(--color-scrim-hero),
+    color-mix(in srgb, var(--color-ink) 72%, transparent) 45%,
+    color-mix(in srgb, var(--color-ink) 62%, transparent) 81%,
+    var(--color-scrim-soft)
+  );
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  justify-content: space-between;
+  max-width: 60rem;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.lines span {
+  width: var(--border-width);
+  background: var(--color-line-guide);
+  transform-origin: top;
+}
+
+/* Only the middle guide fits on a phone. */
+.lines span:not(:nth-child(2)) {
+  visibility: hidden;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-13);
+  padding-top: calc(var(--header-height) + var(--space-17));
+  padding-bottom: var(--space-11);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.copy h1 {
+  color: var(--color-white);
+}
+
+.eyebrow {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-variation-settings: normal;
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.body {
+  max-width: 39.75rem;
+}
+
+/* Template card: 332 wide, 12px inset, 16px corners. */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-10);
+  border-radius: var(--radius-lg);
+  background: var(--color-cream);
+}
+
+.cardMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 308 / 204;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.pause {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-9) var(--space-7) 0 var(--space-8);
+}
+
+.day {
+  color: var(--color-accent);
+}
+
+.sessionTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-variation-settings: normal;
+  line-height: var(--leading-title);
+}
+
+.sessionLink {
+  display: inline-block;
+  min-height: var(--space-9);
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--duration-base) var(--ease-standard);
+}
+
+.sessionLink:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.meta li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .lines span:not(:nth-child(2)) {
+    visibility: visible;
+  }
+
+  .content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 4.375rem;
+  }
+
+  .copy {
+    flex: 1;
+    max-width: 39.75rem;
+  }
+
+  .card {
+    flex: 0 1 20.75rem; /* 332 */
+  }
+
+  /* The footage has a bright sky, so the darkening reaches past the end of the text. */
+  .shade {
+    background: linear-gradient(
+      60deg,
+      var(--color-scrim-hero),
+      color-mix(in srgb, var(--color-ink) 74%, transparent) 48%,
+      var(--color-scrim-soft) 74%,
+      transparent
+    );
+  }
+}
+
+/* Pinned only when the whole hero fits on screen; taller layouts scroll normally. */
+@media (min-width: 768px) and (min-height: 40rem) {
+  .hero {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
+
+@media (min-width: 992px) {
+  .content {
+    padding-bottom: var(--space-17);
+  }
+
+}
+
+@media (min-width: 1280px) {
+  .copy {
+    max-width: 48rem;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .zoom {
+    animation: iw-zoom-out var(--duration-intro) var(--ease-out) backwards;
+  }
+
+  .lines span {
+    animation: iw-guide var(--duration-guides) var(--ease-out) backwards;
+  }
+
+  .lines span:nth-child(2) {
+    animation-delay: var(--stagger-guides);
+  }
+
+  .lines span:nth-child(3) {
+    animation-delay: calc(var(--stagger-guides) * 2);
+  }
+
+  .copy > * {
+    animation: iw-rise var(--duration-reveal) var(--ease-out) calc(var(--order) * var(--stagger)) backwards;
+  }
+
+  .card {
+    animation: iw-card-in var(--duration-card) var(--ease-strong-out) backwards;
+  }
+}

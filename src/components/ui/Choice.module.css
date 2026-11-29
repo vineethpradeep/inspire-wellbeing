@@ -1,0 +1,133 @@
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  min-height: var(--tap-target);
+  padding-block: var(--space-4);
+  color: var(--tone-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.checkbox,
+.radio {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--space-9);
+  height: var(--space-9);
+  border: var(--border-width) solid var(--color-text-soft);
+  background: var(--color-white);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.checkbox {
+  border-radius: var(--radius);
+}
+
+.radio {
+  border-radius: var(--radius-circle);
+}
+
+.checkbox::after {
+  content: '';
+  width: var(--space-3);
+  height: var(--space-5);
+  margin-top: calc(var(--space-2) * -1);
+  border: solid var(--color-white);
+  border-width: 0 var(--rule-width) var(--rule-width) 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.radio::after {
+  content: '';
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-circle);
+  background: var(--color-accent);
+  transform: scale(0);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.checkbox:hover,
+.radio:hover {
+  border-color: var(--color-accent);
+}
+
+.checkbox:checked {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+}
+
+.radio:checked {
+  border-color: var(--color-accent);
+}
+
+.checkbox:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.radio:checked::after {
+  transform: scale(1);
+}
+
+.checkbox[aria-invalid='true'] {
+  border-width: var(--rule-width);
+  border-color: var(--color-accent);
+}
+
+.checkbox:disabled,
+.radio:disabled {
+  cursor: not-allowed;
+  background: var(--color-surface);
+}
+
+.group {
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-5);
+  color: var(--tone-text-soft);
+  font-size: var(--text-sm);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: var(--space-14);
+  padding: var(--space-5) var(--space-8);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-base) var(--ease-standard),
+    background-color var(--duration-base) var(--ease-standard);
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+}
+
+.card:has(:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+}
+
+.error {
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
