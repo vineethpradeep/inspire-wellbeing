@@ -97,6 +97,12 @@ export function Footer({ chrome }: { chrome: ChromeContent }) {
               </li>
             ))}
           </ul>
+          <p className={styles.credit}>
+            Powered by{' '}
+            <NavLinkItem link={footer.poweredBy} className={styles.link}>
+              {footer.poweredBy.label}
+            </NavLinkItem>
+          </p>
         </div>
       </Container>
     </footer>

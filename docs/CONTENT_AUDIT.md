@@ -25,7 +25,7 @@ hours Monday to Friday 9:00 to 17:00 and 24-hour online community access.
 | Testimonials | Empty; need written consent |
 | Privacy, terms, cookie text | Drafts with "[Owner to confirm…]" |
 | Logo | Placeholder |
-| Photography and video | Gerwyn Steele's photographs, plus stock from Pexels and Mixkit labelled as not showing Inspire Wellbeing. Confirm that recognisable people may appear |
+| Photography and video | Gerwyn Steele's photographs, plus stock from Pexels and Mixkit. The notes saying stock does not show Inspire Wellbeing were removed on request: stock community and corporate pictures (gallery, home, services) can read as the organisation's own. The owner chose to keep them without a note; replace them with the organisation's pictures when available. Confirm that recognisable people may appear |
 | Gerwyn Steele's permission | His site reserves all rights to its pictures and text. Record written permission before publishing |
 | Gerwyn Steele's role | Profile on About us with a link to his site. No title is given: the existing site does not name him |
 | His wording on sound healing | Includes a health claim ("help clear energetic and emotional stagnation"). Confirm or remove |

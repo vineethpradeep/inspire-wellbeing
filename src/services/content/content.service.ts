@@ -37,6 +37,7 @@ export interface ChromeContent {
     social: typeof mock.socialLinks;
     legal: typeof mock.legalLinks;
     notice: string;
+    poweredBy: typeof mock.poweredBy;
   };
 }
 
@@ -106,6 +107,7 @@ export const mockContentService: ContentService = {
       social: mock.socialLinks,
       legal: mock.legalLinks,
       notice: mock.copyrightNotice,
+      poweredBy: mock.poweredBy,
     },
   }),
   getHome: async () => ({

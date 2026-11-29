@@ -125,6 +125,16 @@
   font-size: var(--text-sm);
 }
 
+.credit {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+/* A link inside a sentence is underlined, so colour is not the only cue. */
+.credit .link {
+  text-decoration-color: currentColor;
+}
+
 @media (min-width: 992px) {
   .columns {
     grid-template-columns: 1fr 1.2fr 1fr;

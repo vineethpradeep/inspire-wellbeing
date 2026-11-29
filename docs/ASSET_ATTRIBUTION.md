@@ -1,8 +1,9 @@
 # Asset attribution
 
 Three sources: photographs of Gerwyn Steele, third-party stock, and drawings made for this
-project. The footer and gallery tell visitors which is which. No ownership is claimed over
-Gerwyn Steele's or the stock material.
+project. The website does not tell visitors which is which (the footer and gallery notes
+were removed at the project owner's request on 29 November 2026). No ownership is claimed
+over Gerwyn Steele's or the stock material.
 
 ## Photographs of Gerwyn Steele
 

@@ -12,7 +12,7 @@ export const galleryPage: SectionCopy = {
   eyebrow: 'Gallery',
   title: 'Moments of',
   titleAccent: 'calm',
-  body: 'Photographs of Gerwyn Steele and his workshops, shown with stock pictures and drawings. Stock pictures do not show our workshops or participants.',
+  body: 'A glimpse of movement, sound and stillness.',
 };
 
 export const galleryItems: GalleryItem[] = [
